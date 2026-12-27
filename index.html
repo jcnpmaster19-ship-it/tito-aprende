@@ -2,17 +2,13 @@
 <html lang="es">
 
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport"
 content="width=device-width, initial-scale=1.0">
 
 <title>Tito Aprende a Usar el Baño</title>
 
 <style>
-
-/* CONFIGURACIÓN GENERAL */
 
 * {
   box-sizing: border-box;
@@ -36,311 +32,462 @@ h1 {
   padding: 0 15px;
 }
 
-/* ESCENARIO DEL VIDEO */
-
 #escenario {
-
   position: relative;
-
   width: 95%;
   max-width: 1000px;
-
   aspect-ratio: 16 / 9;
-
   margin: 20px auto;
-
   background: #cce9dc;
-
   border-radius: 20px;
-
   overflow: hidden;
 
   display: flex;
-
   justify-content: center;
-
   align-items: center;
-
   gap: 30px;
 }
 
 /* PERSONAJE TITO */
 
 #tito {
-
-  font-size: clamp(90px, 17vw, 200px);
-
-  transform-origin: bottom center;
-
+  width: 35%;
+  max-width: 280px;
 }
 
-/* PERSONAJE LUNA */
-
-#luna {
-
-  font-size: clamp(55px, 9vw, 120px);
-
+#tito svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
 }
 
-/* ANIMACIÓN DE TITO */
+/* PATITA DE TITO */
 
-.reproduciendo #tito {
-
-  animation: saludar 2.5s ease-in-out infinite;
-
+#brazoSaludo {
+  transform-origin: 75px 175px;
+  transform-box: view-box;
 }
 
-/* ANIMACIÓN DE LUNA */
+/* OJOS */
 
-.reproduciendo #luna {
+.ojo {
+  transform-origin: center;
+  transform-box: fill-box;
+}
 
-  animation: flotar 3s ease-in-out infinite;
+/* BOCA */
 
+#bocaTito {
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+/* ANIMACIONES */
+
+.reproduciendo #brazoSaludo {
+  animation: saludar 2s ease-in-out infinite;
+}
+
+.reproduciendo .ojo {
+  animation: parpadear 5s ease-in-out infinite;
+}
+
+.hablando #bocaTito {
+  animation: hablar 0.35s ease-in-out infinite;
 }
 
 @keyframes saludar {
-
-  0% {
-    transform: rotate(-3deg);
+  0%, 100% {
+    transform: rotate(0deg);
   }
 
   50% {
-    transform: rotate(7deg);
+    transform: rotate(-20deg);
+  }
+}
+
+@keyframes parpadear {
+  0%, 44%, 48%, 100% {
+    transform: scaleY(1);
   }
 
-  100% {
-    transform: rotate(-3deg);
+  46% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes hablar {
+  0%, 100% {
+    transform: scaleY(1);
   }
 
+  50% {
+    transform: scaleY(1.5);
+  }
+}
+
+/* LUNA */
+
+#luna {
+  width: 16%;
+  max-width: 130px;
+}
+
+#luna svg {
+  width: 100%;
+  height: auto;
+}
+
+.reproduciendo #luna {
+  animation: flotar 3s ease-in-out infinite;
 }
 
 @keyframes flotar {
-
-  0% {
+  0%, 100% {
     transform: translateY(0);
   }
 
   50% {
     transform: translateY(-12px);
   }
-
-  100% {
-    transform: translateY(0);
-  }
-
 }
 
 /* SUBTÍTULOS */
 
 #subtitulos {
-
   position: absolute;
-
   bottom: 3%;
   left: 5%;
   right: 5%;
-
   background: #fffdf5;
-
   padding: 12px;
-
   border-radius: 12px;
-
-  font-size: clamp(16px, 3vw, 29px);
-
+  font-size: clamp(16px, 3vw, 28px);
   font-weight: bold;
-
-  color: #253e48;
-
 }
 
-/* ESPACIO PARA LENGUAJE DE SEÑAS */
+/* ESPACIO PARA SEÑAS */
 
 #senas {
-
   position: absolute;
-
-  right: 2%;
   top: 3%;
-
+  right: 2%;
   max-width: 25%;
-
-  background: rgba(255,255,255,0.85);
-
   padding: 8px;
-
+  background: rgba(255,255,255,0.85);
   border-radius: 10px;
-
   font-size: 13px;
-
 }
 
 /* BOTONES */
 
 button {
-
   background: #285f73;
-
   color: white;
-
   border: none;
-
   padding: 15px 25px;
-
   margin: 10px;
-
   font-size: 18px;
-
   border-radius: 12px;
-
   cursor: pointer;
-
 }
 
 button:hover {
-
   background: #397d91;
-
 }
 
 button:focus-visible {
-
   outline: 4px solid orange;
-
 }
 
-/* INFORMACIÓN */
-
 .nota {
-
   max-width: 850px;
-
   margin: 20px auto;
-
   padding: 0 20px;
-
   line-height: 1.6;
+}
 
+@media (prefers-reduced-motion: reduce) {
+  .reproduciendo #brazoSaludo,
+  .reproduciendo .ojo,
+  .reproduciendo #luna,
+  .hablando #bocaTito {
+    animation: none;
+  }
 }
 
 </style>
-
 </head>
 
 <body>
 
-<h1>
-🐻 Tito Aprende a Usar el Baño 🚽
-</h1>
+<h1>🐻 Tito Aprende a Usar el Baño 🚽</h1>
 
 <p class="descripcion">
 ¡Aprendamos juntos, un pasito a la vez!
 </p>
 
-<!-- ESCENARIO -->
-
 <div id="escenario">
 
-  <!-- TITO -->
+<!-- TITO DIBUJADO CON SVG -->
 
-  <div id="tito" aria-label="Tito el osito">
+<div id="tito">
 
-    🧸
+<svg viewBox="0 0 300 390"
+role="img"
+aria-label="Tito, osito café con camiseta azul">
 
-  </div>
+<!-- OREJAS -->
 
-  <!-- LUNA -->
+<circle cx="75" cy="68" r="43"
+fill="#b97748"
+stroke="#583927"
+stroke-width="5"/>
 
-  <div id="luna" aria-label="Luna la estrella">
+<circle cx="225" cy="68" r="43"
+fill="#b97748"
+stroke="#583927"
+stroke-width="5"/>
 
-    ⭐
+<circle cx="75" cy="68" r="24"
+fill="#f4d3a6"/>
 
-  </div>
+<circle cx="225" cy="68" r="24"
+fill="#f4d3a6"/>
 
-  <!-- LENGUAJE DE SEÑAS -->
+<!-- PIERNAS -->
 
-  <div id="senas">
+<rect x="95" y="285"
+width="45" height="70"
+rx="18"
+fill="#b97748"
+stroke="#583927"
+stroke-width="5"/>
 
-    Espacio para señas ASL verificadas
+<rect x="160" y="285"
+width="45" height="70"
+rx="18"
+fill="#b97748"
+stroke="#583927"
+stroke-width="5"/>
 
-  </div>
+<!-- PIES -->
 
-  <!-- SUBTÍTULOS -->
+<ellipse cx="112" cy="355"
+rx="42" ry="24"
+fill="#b97748"
+stroke="#583927"
+stroke-width="5"/>
 
-  <div id="subtitulos" aria-live="polite">
+<ellipse cx="190" cy="355"
+rx="42" ry="24"
+fill="#b97748"
+stroke="#583927"
+stroke-width="5"/>
 
-    ¡Hola! Presiona reproducir.
+<!-- BRAZO IZQUIERDO QUE SALUDA -->
 
-  </div>
+<g id="brazoSaludo">
+
+<ellipse cx="68" cy="210"
+rx="26" ry="65"
+transform="rotate(25 68 210)"
+fill="#b97748"
+stroke="#583927"
+stroke-width="5"/>
+
+</g>
+
+<!-- BRAZO DERECHO -->
+
+<ellipse cx="233" cy="210"
+rx="26" ry="65"
+transform="rotate(-25 233 210)"
+fill="#b97748"
+stroke="#583927"
+stroke-width="5"/>
+
+<!-- CUERPO Y CAMISETA -->
+
+<path d="
+M95 165
+Q150 145 205 165
+Q235 205 220 275
+L80 275
+Q65 205 95 165
+Z"
+fill="#77b5d9"
+stroke="#583927"
+stroke-width="5"/>
+
+<!-- PANTALÓN -->
+
+<path d="
+M80 275
+L220 275
+L215 320
+L160 320
+L150 292
+L140 320
+L85 320
+Z"
+fill="#34466b"
+stroke="#583927"
+stroke-width="5"/>
+
+<!-- CABEZA -->
+
+<ellipse cx="150" cy="115"
+rx="112" ry="105"
+fill="#b97748"
+stroke="#583927"
+stroke-width="5"/>
+
+<!-- OJOS -->
+
+<ellipse class="ojo"
+cx="112" cy="112"
+rx="13" ry="19"
+fill="#38251e"/>
+
+<ellipse class="ojo"
+cx="188" cy="112"
+rx="13" ry="19"
+fill="#38251e"/>
+
+<!-- BRILLO DE OJOS -->
+
+<circle cx="116" cy="106"
+r="4" fill="white"/>
+
+<circle cx="192" cy="106"
+r="4" fill="white"/>
+
+<!-- HOCICO -->
+
+<ellipse cx="150" cy="160"
+rx="48" ry="37"
+fill="#f4d3a6"/>
+
+<!-- NARIZ -->
+
+<ellipse cx="150" cy="145"
+rx="17" ry="11"
+fill="#38251e"/>
+
+<!-- BOCA ANIMADA -->
+
+<path id="bocaTito"
+d="M132 168 Q150 190 168 168"
+fill="none"
+stroke="#38251e"
+stroke-width="5"
+stroke-linecap="round"/>
+
+</svg>
+
+</div>
+
+<!-- LUNA -->
+
+<div id="luna">
+
+<svg viewBox="0 0 150 150"
+role="img"
+aria-label="Luna, estrella amarilla">
+
+<polygon
+points="
+75,8
+94,53
+143,57
+106,89
+118,140
+75,113
+32,140
+44,89
+7,57
+56,53
+"
+fill="#ffdb75"
+stroke="#8a6538"
+stroke-width="5"
+stroke-linejoin="round"/>
+
+<circle cx="58" cy="73"
+r="5" fill="#49392c"/>
+
+<circle cx="92" cy="73"
+r="5" fill="#49392c"/>
+
+<path d="M62 91 Q75 105 88 91"
+fill="none"
+stroke="#49392c"
+stroke-width="4"
+stroke-linecap="round"/>
+
+</svg>
+
+</div>
+
+<!-- ESPACIO PARA ASL -->
+
+<div id="senas">
+Señas ASL pendientes de incorporar
+</div>
+
+<!-- SUBTÍTULOS -->
+
+<div id="subtitulos" aria-live="polite">
+¡Hola! Presiona reproducir.
+</div>
 
 </div>
 
 <!-- CONTROLES -->
 
-<button onclick="iniciarVideo()">
-
+<button type="button" onclick="iniciarVideo()">
 ▶ Reproducir
-
 </button>
 
-<button onclick="detenerVideo()">
-
+<button type="button" onclick="detenerVideo()">
 ■ Detener
-
 </button>
 
 <p class="nota">
+Esta es una demostración animada de Tito.
+La voz utiliza el sistema de síntesis de voz
+disponible en el navegador.
 
-Esta primera escena utiliza una voz en español
-disponible en tu navegador.
-
-Las señas se incorporarán posteriormente
-con movimientos revisados por una persona
-competente en ASL.
-
+Las señas ASL todavía no están incorporadas.
+Antes de publicar un video educativo completo,
+verificaremos sus movimientos.
 </p>
 
 <script>
 
-// ===================================
-// CONFIGURACIÓN DE LA VOZ
-// ===================================
+// CONFIGURACIÓN DE VOZ
 
 const velocidadVoz = 0.78;
-
 const tonoVoz = 1.12;
-
 const volumenVoz = 0.8;
 
-
-// ===================================
-// DIÁLOGOS DE TITO
-// ===================================
+// DIÁLOGOS
 
 const dialogos = [
-
   "¡Hola! Soy Tito.",
-
   "Hoy vamos a aprender a usar el baño.",
-
   "Lo haremos juntos.",
-
   "Un pasito a la vez.",
-
   "¿Estás listo? ¡Vamos!"
-
 ];
 
-
-// ===================================
 // VARIABLES
-// ===================================
 
 let indice = 0;
-
 let reproduciendo = false;
-
 let temporizador = null;
+let sesion = 0;
 
 const escenario =
 document.getElementById("escenario");
@@ -348,33 +495,27 @@ document.getElementById("escenario");
 const subtitulos =
 document.getElementById("subtitulos");
 
-
-// ===================================
-// INICIAR VIDEO
-// ===================================
+// INICIAR
 
 function iniciarVideo() {
 
   detenerVideo();
 
   indice = 0;
-
   reproduciendo = true;
 
   escenario.classList.add("reproduciendo");
 
-  hablarSiguiente();
+  hablarSiguiente(sesion);
 
 }
 
+// REPRODUCIR VOZ
 
-// ===================================
-// VOZ DE TITO
-// ===================================
+function hablarSiguiente(sesionActual) {
 
-function hablarSiguiente() {
-
-  if (!reproduciendo) {
+  if (!reproduciendo ||
+      sesionActual !== sesion) {
     return;
   }
 
@@ -398,54 +539,51 @@ function hablarSiguiente() {
   new SpeechSynthesisUtterance(texto);
 
   voz.lang = "es-US";
-
   voz.rate = velocidadVoz;
-
   voz.pitch = tonoVoz;
-
   voz.volume = volumenVoz;
 
-  const vocesDisponibles =
+  const voces =
   speechSynthesis.getVoices();
 
   const vozEspanol =
-  vocesDisponibles.find(
-    v => v.lang.toLowerCase().startsWith("es")
+  voces.find(v =>
+    v.lang.toLowerCase().startsWith("es")
   );
 
   if (vozEspanol) {
     voz.voice = vozEspanol;
   }
 
-  voz.onend = function() {
+  escenario.classList.add("hablando");
+
+  function continuar() {
+
+    if (sesionActual !== sesion) {
+      return;
+    }
+
+    escenario.classList.remove("hablando");
 
     temporizador = setTimeout(
-      hablarSiguiente,
+      () => hablarSiguiente(sesionActual),
       950
     );
 
-  };
+  }
 
-  voz.onerror = function() {
-
-    temporizador = setTimeout(
-      hablarSiguiente,
-      1300
-    );
-
-  };
+  voz.onend = continuar;
+  voz.onerror = continuar;
 
   speechSynthesis.speak(voz);
 
 }
 
-
-// ===================================
-// DETENER VIDEO
-// ===================================
+// DETENER
 
 function detenerVideo() {
 
+  sesion++;
   reproduciendo = false;
 
   clearTimeout(temporizador);
@@ -453,18 +591,13 @@ function detenerVideo() {
   speechSynthesis.cancel();
 
   escenario.classList.remove(
-    "reproduciendo"
+    "reproduciendo",
+    "hablando"
   );
 
 }
 
-
-// ===================================
-// FIN DEL CÓDIGO
-// ===================================
-
 </script>
 
 </body>
-
 </html>
