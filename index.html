@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Tito Aprende a Usar el Baño</title>
+
+<style>
+
+/* CONFIGURACIÓN GENERAL */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f8f3e8;
+  font-family: Arial, sans-serif;
+  color: #253e48;
+  text-align: center;
+}
+
+h1 {
+  color: #285f73;
+  margin: 20px 10px;
+}
+
+.descripcion {
+  font-size: 18px;
+  padding: 0 15px;
+}
+
+/* ESCENARIO DEL VIDEO */
+
+#escenario {
+
+  position: relative;
+
+  width: 95%;
+  max-width: 1000px;
+
+  aspect-ratio: 16 / 9;
+
+  margin: 20px auto;
+
+  background: #cce9dc;
+
+  border-radius: 20px;
+
+  overflow: hidden;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  gap: 30px;
+}
+
+/* PERSONAJE TITO */
+
+#tito {
+
+  font-size: clamp(90px, 17vw, 200px);
+
+  transform-origin: bottom center;
+
+}
+
+/* PERSONAJE LUNA */
+
+#luna {
+
+  font-size: clamp(55px, 9vw, 120px);
+
+}
+
+/* ANIMACIÓN DE TITO */
+
+.reproduciendo #tito {
+
+  animation: saludar 2.5s ease-in-out infinite;
+
+}
+
+/* ANIMACIÓN DE LUNA */
+
+.reproduciendo #luna {
+
+  animation: flotar 3s ease-in-out infinite;
+
+}
+
+@keyframes saludar {
+
+  0% {
+    transform: rotate(-3deg);
+  }
+
+  50% {
+    transform: rotate(7deg);
+  }
+
+  100% {
+    transform: rotate(-3deg);
+  }
+
+}
+
+@keyframes flotar {
+
+  0% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+
+}
+
+/* SUBTÍTULOS */
+
+#subtitulos {
+
+  position: absolute;
+
+  bottom: 3%;
+  left: 5%;
+  right: 5%;
+
+  background: #fffdf5;
+
+  padding: 12px;
+
+  border-radius: 12px;
+
+  font-size: clamp(16px, 3vw, 29px);
+
+  font-weight: bold;
+
+  color: #253e48;
+
+}
+
+/* ESPACIO PARA LENGUAJE DE SEÑAS */
+
+#senas {
+
+  position: absolute;
+
+  right: 2%;
+  top: 3%;
+
+  max-width: 25%;
+
+  background: rgba(255,255,255,0.85);
+
+  padding: 8px;
+
+  border-radius: 10px;
+
+  font-size: 13px;
+
+}
+
+/* BOTONES */
+
+button {
+
+  background: #285f73;
+
+  color: white;
+
+  border: none;
+
+  padding: 15px 25px;
+
+  margin: 10px;
+
+  font-size: 18px;
+
+  border-radius: 12px;
+
+  cursor: pointer;
+
+}
+
+button:hover {
+
+  background: #397d91;
+
+}
+
+button:focus-visible {
+
+  outline: 4px solid orange;
+
+}
+
+/* INFORMACIÓN */
+
+.nota {
+
+  max-width: 850px;
+
+  margin: 20px auto;
+
+  padding: 0 20px;
+
+  line-height: 1.6;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>
+🐻 Tito Aprende a Usar el Baño 🚽
+</h1>
+
+<p class="descripcion">
+¡Aprendamos juntos, un pasito a la vez!
+</p>
+
+<!-- ESCENARIO -->
+
+<div id="escenario">
+
+  <!-- TITO -->
+
+  <div id="tito" aria-label="Tito el osito">
+
+    🧸
+
+  </div>
+
+  <!-- LUNA -->
+
+  <div id="luna" aria-label="Luna la estrella">
+
+    ⭐
+
+  </div>
+
+  <!-- LENGUAJE DE SEÑAS -->
+
+  <div id="senas">
+
+    Espacio para señas ASL verificadas
+
+  </div>
+
+  <!-- SUBTÍTULOS -->
+
+  <div id="subtitulos" aria-live="polite">
+
+    ¡Hola! Presiona reproducir.
+
+  </div>
+
+</div>
+
+<!-- CONTROLES -->
+
+<button onclick="iniciarVideo()">
+
+▶ Reproducir
+
+</button>
+
+<button onclick="detenerVideo()">
+
+■ Detener
+
+</button>
+
+<p class="nota">
+
+Esta primera escena utiliza una voz en español
+disponible en tu navegador.
+
+Las señas se incorporarán posteriormente
+con movimientos revisados por una persona
+competente en ASL.
+
+</p>
+
+<script>
+
+// ===================================
+// CONFIGURACIÓN DE LA VOZ
+// ===================================
+
+const velocidadVoz = 0.78;
+
+const tonoVoz = 1.12;
+
+const volumenVoz = 0.8;
+
+
+// ===================================
+// DIÁLOGOS DE TITO
+// ===================================
+
+const dialogos = [
+
+  "¡Hola! Soy Tito.",
+
+  "Hoy vamos a aprender a usar el baño.",
+
+  "Lo haremos juntos.",
+
+  "Un pasito a la vez.",
+
+  "¿Estás listo? ¡Vamos!"
+
+];
+
+
+// ===================================
+// VARIABLES
+// ===================================
+
+let indice = 0;
+
+let reproduciendo = false;
+
+let temporizador = null;
+
+const escenario =
+document.getElementById("escenario");
+
+const subtitulos =
+document.getElementById("subtitulos");
+
+
+// ===================================
+// INICIAR VIDEO
+// ===================================
+
+function iniciarVideo() {
+
+  detenerVideo();
+
+  indice = 0;
+
+  reproduciendo = true;
+
+  escenario.classList.add("reproduciendo");
+
+  hablarSiguiente();
+
+}
+
+
+// ===================================
+// VOZ DE TITO
+// ===================================
+
+function hablarSiguiente() {
+
+  if (!reproduciendo) {
+    return;
+  }
+
+  if (indice >= dialogos.length) {
+
+    detenerVideo();
+
+    subtitulos.innerText =
+    "¡Muy bien! Cada pequeño paso cuenta.";
+
+    return;
+  }
+
+  const texto = dialogos[indice];
+
+  indice++;
+
+  subtitulos.innerText = texto;
+
+  const voz =
+  new SpeechSynthesisUtterance(texto);
+
+  voz.lang = "es-US";
+
+  voz.rate = velocidadVoz;
+
+  voz.pitch = tonoVoz;
+
+  voz.volume = volumenVoz;
+
+  const vocesDisponibles =
+  speechSynthesis.getVoices();
+
+  const vozEspanol =
+  vocesDisponibles.find(
+    v => v.lang.toLowerCase().startsWith("es")
+  );
+
+  if (vozEspanol) {
+    voz.voice = vozEspanol;
+  }
+
+  voz.onend = function() {
+
+    temporizador = setTimeout(
+      hablarSiguiente,
+      950
+    );
+
+  };
+
+  voz.onerror = function() {
+
+    temporizador = setTimeout(
+      hablarSiguiente,
+      1300
+    );
+
+  };
+
+  speechSynthesis.speak(voz);
+
+}
+
+
+// ===================================
+// DETENER VIDEO
+// ===================================
+
+function detenerVideo() {
+
+  reproduciendo = false;
+
+  clearTimeout(temporizador);
+
+  speechSynthesis.cancel();
+
+  escenario.classList.remove(
+    "reproduciendo"
+  );
+
+}
+
+
+// ===================================
+// FIN DEL CÓDIGO
+// ===================================
+
+</script>
+
+</body>
+
+</html>
